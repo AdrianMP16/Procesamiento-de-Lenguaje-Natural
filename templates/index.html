@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .contenedor { border: 1px solid #ccc; padding: 20px; width: 500px; margin: auto; }
+        textarea { width: 100%; height: 80px; }
+        .salida { background: #f0f0f0; width: 100%; height: 150px; border: 1px solid #999; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Aplicación Básica PLN</h2>
+        <p>Ingresar Texto</p>
+        <textarea id="texto"></textarea><br><br>
+        
+        <button onclick="enviar('tokenizar')">Tokenizar</button>
+        <button onclick="enviar('normalizacion')">Normalización</button>
+        <button onclick="enviar('lematizacion')">Lematización</button>
+        <button onclick="enviar('stemming')">Stemming</button>
+
+        <h3>Salida</h3>
+        <div id="salida" class="salida"></div>
+    </div>
+
+    <script>
+        async function enviar(accion) {
+            const texto = document.getElementById('texto').value;
+            const res = await fetch('/procesar', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({texto: texto, accion: accion})
+            });
+            const data = await res.json();
+            document.getElementById('salida').innerText = data.resultado;
+        }
+    </script>
+</body>
+</html>
